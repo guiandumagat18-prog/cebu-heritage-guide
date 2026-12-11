@@ -1,1 +1,5 @@
-node_modules/\ndist/\n.astro/\n.vercel/\n.env\n
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
