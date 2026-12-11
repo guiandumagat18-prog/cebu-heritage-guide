@@ -1,0 +1,9 @@
+---
+const { eyebrow, title, description, id } = Astro.props;
+---
+<section id={id} class="mx-auto max-w-7xl px-5 py-14 md:py-20">
+  {eyebrow && <p class="mb-2 text-center text-xs font-bold tracking-[.25em] text-gold">{eyebrow}</p>}
+  <h2 class="text-center font-display text-3xl font-bold text-forest dark:text-white md:text-4xl">{title}</h2>
+  {description && <p class="muted mx-auto mt-3 max-w-2xl text-center text-slate-600">{description}</p>}
+  <div class="mt-9"><slot /></div>
+</section>

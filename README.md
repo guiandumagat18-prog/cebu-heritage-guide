@@ -1,43 +1,37 @@
-# Astro Starter Kit: Minimal
+# Cebu City Heritage & Festival Guide
 
-```sh
-npm create astro@latest -- --template minimal
+A four-page cultural heritage and tourism guide for Cebu City, Cebu, Philippines.
+Built with Astro, Tailwind CSS v4 and GSAP.
+
+## Requirements
+- Node.js 22.23.4 or newer
+- npm
+- Git
+
+## Run locally
+```bash
+npm install
+npm run dev
+```
+Open the local URL shown in your terminal, usually http://localhost:4321.
+
+## Build and preview
+```bash
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Routes
+- `/` Home
+- `/landmarks` Heritage & Landmarks
+- `/festivals` Festivals & Cultural Calendar
+- `/visit` Visitor Guide & Tourism Desk
 
-## 🚀 Project Structure
+## Deploy to Vercel
+1. Push this project to a new public GitHub repository.
+2. In Vercel, choose Add New → Project and import the repository.
+3. Use `npm run build` as the build command and `dist` as the output directory.
+4. Deploy and test all four routes.
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Important
+Festival dates, opening hours, admission rules, and site access may change. Confirm details with official Cebu City or site announcements before visiting. The inquiry form is a front-end demo and does not send or store submissions until connected to a backend or form service.

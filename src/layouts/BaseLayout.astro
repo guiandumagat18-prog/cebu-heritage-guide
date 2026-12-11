@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title = 'Cebu City Heritage & Festival Guide', description = 'Explore the history, heritage, and cultural celebrations of Cebu City.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#123d37" />
+  <title>{title}</title>
+</head>
+<body>
+  <Header />
+  <main><slot /></main>
+  <Footer />
+  <script>
+    import '../scripts/animations.js';
+    const toggle = document.querySelector('[data-theme-toggle]');
+    const saved = localStorage.getItem('cebu-guide-theme');
+    if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    toggle?.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('cebu-guide-theme', dark ? 'dark' : 'light');
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+<BaseLayout title="Visit | Cebu City Heritage Guide">
+  <div data-page-title><PageHeader title="Visitor Guide & Tourism Desk" description="Prepare for your visit with practical travel tips and helpful visitor information." /></div>
+  <Section title="Practical Visitor Information" description="Use these general tips when planning your trip. Confirm current details before travelling.">
+    <div class="grid gap-6 md:grid-cols-2">
+      <article class="surface rounded-2xl bg-paper p-7 shadow-sm"><span class="text-3xl">✈️</span><h3 class="mt-3 font-display text-2xl font-bold text-forest dark:text-white">How to Get There</h3><p class="muted mt-3 leading-7 text-slate-600">Cebu City is served by Mactan-Cebu International Airport on Mactan Island. From the airport, visitors can travel to the city by taxi, ride-hailing service, or public transport options. Travel time depends on traffic.</p></article>
+      <article class="surface rounded-2xl bg-paper p-7 shadow-sm"><span class="text-3xl">☀️</span><h3 class="mt-3 font-display text-2xl font-bold text-forest dark:text-white">Best Months to Visit</h3><p class="muted mt-3 leading-7 text-slate-600">January is popular for the Sinulog Festival. The drier months are generally more comfortable for walking tours, but tropical weather can change. Check the forecast before your trip.</p></article>
+      <article class="surface rounded-2xl bg-paper p-7 shadow-sm"><span class="text-3xl">ℹ️</span><h3 class="mt-3 font-display text-2xl font-bold text-forest dark:text-white">Tourism Information</h3><p class="muted mt-3 leading-7 text-slate-600">For updated visitor information, contact the Cebu City Tourism Commission or check official Cebu City government channels for current contact details and announcements.</p></article>
+      <article class="surface rounded-2xl bg-paper p-7 shadow-sm"><span class="text-3xl">🕘</span><h3 class="mt-3 font-display text-2xl font-bold text-forest dark:text-white">Office Hours</h3><p class="muted mt-3 leading-7 text-slate-600">Tourism office hours can change during holidays and special events. Confirm the current schedule directly with the office before visiting rather than relying on an unverified time.</p></article>
+    </div>
+  </Section>
+  <Section title="Tourism Inquiry / Visitor Feedback" description="Send a sample question or share feedback about your Cebu City visit. This is a front-end demonstration form.">
+    <ContactForm />
+  </Section>
+</BaseLayout>

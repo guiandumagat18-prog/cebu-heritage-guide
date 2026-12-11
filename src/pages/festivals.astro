@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals';
+---
+<BaseLayout title="Festivals | Cebu City Heritage Guide">
+  <div data-page-title><PageHeader title="Festivals & Cultural Calendar" description="Celebrate Cebu's devotion, history, and community traditions throughout the year." /></div>
+  <Section title="Cultural Celebrations" description="Event dates and programs may change annually. Check official announcements before making travel plans.">
+    <div class="grid gap-6 md:grid-cols-2">{festivals.map(item => <FestivalCard item={item} />)}</div>
+  </Section>
+  <Section eyebrow="TRAVEL WITH RESPECT" title="Visitor Etiquette & Travel Tips">
+    <div class="grid gap-5 md:grid-cols-2">
+      {[
+        ['Respect religious spaces','Dress appropriately, speak quietly, and avoid interrupting worship or ceremonies.'],
+        ['Ask before taking photos','Request permission before photographing people, religious activities, or private spaces.'],
+        ['Keep heritage sites clean','Use rubbish bins and help protect historic structures and public spaces.'],
+        ['Plan for festival crowds','Check road closures, public transport changes, and event schedules ahead of time.'],
+        ['Support local culture','Listen to local guides and learn the meaning behind Cebuano traditions.'],
+        ['Stay safe and hydrated','Wear comfortable footwear, bring water, and keep personal belongings secure.']
+      ].map(([title,desc]) => <div class="surface rounded-xl bg-paper p-5 ring-1 ring-forest/10"><h3 class="font-display text-xl font-bold text-forest dark:text-white">{title}</h3><p class="muted mt-2 text-slate-600">{desc}</p></div>)}
+    </div>
+  </Section>
+</BaseLayout>

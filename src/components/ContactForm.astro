@@ -1,0 +1,21 @@
+<form id="inquiry-form" class="surface mx-auto max-w-3xl rounded-2xl bg-paper p-6 shadow-sm ring-1 ring-forest/10 md:p-9">
+  <div class="grid gap-5 md:grid-cols-2">
+    <label class="font-semibold">Full name<input required name="name" autocomplete="name" class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3" placeholder="Your name" /></label>
+    <label class="font-semibold">Email address<input required type="email" name="email" autocomplete="email" class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3" placeholder="you@example.com" /></label>
+  </div>
+  <label class="mt-5 block font-semibold">Inquiry topic
+    <select name="topic" class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3"><option>Landmark visit</option><option>Sinulog Festival</option><option>Gabii sa Kabilin</option><option>Travel directions</option><option>Visitor feedback</option></select>
+  </label>
+  <label class="mt-5 block font-semibold">Message<textarea required name="message" rows="5" class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3" placeholder="Write your question or feedback..."></textarea></label>
+  <button class="mt-6 rounded-full bg-forest px-7 py-3 font-bold text-white hover:bg-teal" type="submit">Send inquiry</button>
+  <p id="form-message" class="mt-4 text-sm text-teal" aria-live="polite">Demo form only: submissions are not sent or stored.</p>
+</form>
+<script>
+  const form = document.querySelector('#inquiry-form');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const message = document.querySelector('#form-message');
+    if (message) message.textContent = 'Thank you! This demo form works locally but is not connected to email or a database.';
+    form.reset();
+  });
+</script>
