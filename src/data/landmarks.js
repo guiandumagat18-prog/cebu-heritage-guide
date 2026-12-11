@@ -4,7 +4,7 @@ export const landmarks = [
     type: "Religious heritage",
     description: "One of Cebu's best-known religious landmarks, closely connected with the devotion to the Santo Niño and the history of Christianity in the Philippines.",
     note: "Observe church rules and check schedules before visiting.",
-    image: "https://images.unsplash.com/photo-1548625361-ec8536f6b4f4?auto=format&fit=crop&w=1000&q=85",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOPfM6-tQa6hRVFz2sHOGTAf6Bf4q0H0FF2WUjFeubIQ&s=10",
     alt: "Historic church architecture"
   },
   {
@@ -12,7 +12,7 @@ export const landmarks = [
     type: "Historic landmark",
     description: "A historic site associated with the arrival of Christianity in Cebu. The cross is housed in a small pavilion near the Basilica.",
     note: "Respect the site and follow visitor guidance.",
-    image: "https://images.unsplash.com/photo-1514894780887-121968d00567?auto=format&fit=crop&w=1000&q=85",
+    image: "https://travelcebu.b-cdn.net/wp-content/uploads/2024/03/inside-magellancross.jpg",
     alt: "Historic religious landmark"
   },
   {
@@ -20,7 +20,7 @@ export const landmarks = [
     type: "Spanish colonial history",
     description: "A historic triangular fortification near Cebu's waterfront that offers a glimpse into the city's colonial-era past.",
     note: "Check current opening hours and entrance fees.",
-    image: "https://images.unsplash.com/photo-1590050752117-23a9d7fc7e7b?auto=format&fit=crop&w=1000&q=85",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmgry8ZRwR3steRQazqj6-igUxJV_YDQHGkEyeqakaKJ5CXLK5o4rUPX4&s=10",
     alt: "Historic stone fort"
   },
   {
@@ -28,7 +28,7 @@ export const landmarks = [
     type: "Ancestral heritage",
     description: "A heritage house in the Parian district that helps visitors understand domestic life and architecture from an earlier period.",
     note: "Follow house rules and ask before taking photographs indoors.",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDrs_d0e9jWJN9yKHY_pt9bbaZd7gpYwT3LErvMukLAg&s=10",
     alt: "Traditional heritage house interior"
   },
   {
@@ -36,7 +36,7 @@ export const landmarks = [
     type: "Museum & heritage",
     description: "A preserved ancestral home and museum presenting aspects of Cebuano life, history, and material culture.",
     note: "Confirm museum hours, admission, and tour availability.",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoCV-7Unmo7E1Q0ZlVBaqJkBIEUPASKhlp1xFUyk4IUTR6chmaU9TVnRM&s=10",
     alt: "Traditional heritage home"
   },
   {
@@ -44,7 +44,7 @@ export const landmarks = [
     type: "Public art & history",
     description: "A sculptural monument in the historic Parian area depicting important moments and figures from Cebu's past.",
     note: "Visit respectfully and take care around nearby streets.",
-    image: "https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=1000&q=85",
+    image: "https://travelcebu.b-cdn.net/wp-content/uploads/2024/04/Heritage-Monument-4-with-Logo.jpg",
     alt: "Outdoor historical monument"
   }
 ];
