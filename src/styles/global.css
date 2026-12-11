@@ -1,16 +1,29 @@
 @import "tailwindcss";
 @theme {
-  --color-forest: #123d37;
+  --color-base: #f7f2e8;
+  --color-secondary: #123d37;
+  --color-accent: #e0a52b;
+  --color-forest: var(--color-secondary);
   --color-teal: #28766c;
-  --color-cream: #f7f2e8;
+  --color-cream: var(--color-base);
   --color-paper: #fffdf8;
-  --color-gold: #e0a52b;
+  --color-gold: var(--color-accent);
   --color-ink: #263631;
   --font-display: Georgia, "Times New Roman", serif;
   --font-body: Arial, Helvetica, sans-serif;
 }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body); }
+body { margin: 0; background: var(--color-base); color: var(--color-ink); font-family: var(--font-body); }
+.surface { background: var(--color-secondary); color: var(--color-base); }
+.surface .text-forest { color: var(--color-base); }
+.surface .text-slate-500,
+.surface .text-slate-600,
+.surface .text-slate-700 { color: #d3e1da; }
+.surface .text-teal { color: var(--color-accent); }
+.surface input,
+.surface textarea { color: var(--color-base); }
+.surface input::placeholder,
+.surface textarea::placeholder { color: #bdcec5; }
 .dark body { background: #101c19; color: #edf3ee; }
 .dark .surface { background: #1b302b; color: #edf3ee; }
 .dark .muted { color: #c5d4ce; }

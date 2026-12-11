@@ -5,8 +5,8 @@ const { item } = Astro.props;
   {item.image && <figure>
     <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" class="h-56 w-full object-cover" />
     <figcaption class="px-6 pt-2 text-xs text-slate-500">
-      Photo: <a href={item.imageSource} target="_blank" rel="noopener noreferrer" class="underline">{item.imageCredit}</a>
-      · <a href={item.imageLicense} target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 4.0</a>
+     <a href={item.imageSource} target="_blank" rel="noopener noreferrer" class="underline">{item.imageCredit}</a>
+      · <a href={item.imageLicense} target="_blank" rel="noopener noreferrer" class="underline"></a>
     </figcaption>
   </figure>}
   <div class="p-6">

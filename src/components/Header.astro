@@ -7,21 +7,21 @@ const links = [
 ];
 const current = Astro.url.pathname;
 ---
-<header class="sticky top-0 z-50 border-b border-forest/10 bg-paper/95 backdrop-blur dark:bg-[#142823]/95">
+<header class="sticky top-0 z-50 border-b border-white/10 bg-forest/95 text-white backdrop-blur dark:bg-[#142823]/95">
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4" aria-label="Main navigation">
-    <a href="/" class="flex items-center gap-3 text-forest dark:text-white">
+    <a href="/" class="flex items-center gap-3 text-white">
       <span class="text-3xl" aria-hidden="true">✥</span>
       <span><strong class="font-display text-xl tracking-[.1em]">CEBU CITY</strong><small class="block text-xs italic">Christianity & Sinulog Heritage Guide</small></span>
     </a>
     <div class="hidden items-center gap-7 md:flex">
-      {links.map(link => <a href={link.href} class:list={['font-semibold transition hover:text-gold', current === link.href ? 'text-gold' : 'text-forest dark:text-white']}>{link.label}</a>)}
+      {links.map(link => <a href={link.href} class:list={['font-semibold transition hover:text-gold', current === link.href ? 'text-gold' : 'text-white']}>{link.label}</a>)}
     </div>
     <div class="flex items-center gap-3">
-      <button data-theme-toggle class="rounded-full border border-forest/20 px-3 py-2 text-sm text-forest hover:bg-forest hover:text-white dark:border-white/30 dark:text-white" aria-label="Switch color theme">◐</button>
-      <a href="/visit" class="rounded-full bg-forest px-4 py-2 text-sm font-bold text-white hover:bg-teal">Plan a Visit</a>
+      <button data-theme-toggle class="rounded-full border border-white/30 px-3 py-2 text-sm text-white hover:bg-white hover:text-forest" aria-label="Switch color theme">◐</button>
+      <a href="/visit" class="rounded-full bg-gold px-4 py-2 text-sm font-bold text-forest hover:bg-white">Plan a Visit</a>
     </div>
   </nav>
-  <div class="flex justify-center gap-6 border-t border-forest/10 px-4 py-2 text-sm md:hidden">
-    {links.map(link => <a href={link.href} class="font-semibold text-forest dark:text-white">{link.label}</a>)}
+  <div class="flex justify-center gap-6 border-t border-white/10 px-4 py-2 text-sm md:hidden">
+    {links.map(link => <a href={link.href} class="font-semibold text-white hover:text-gold">{link.label}</a>)}
   </div>
 </header>

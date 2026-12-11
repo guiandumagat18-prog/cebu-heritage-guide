@@ -1,21 +1,124 @@
-<form id="inquiry-form" class="surface mx-auto max-w-3xl rounded-2xl bg-paper p-6 shadow-sm ring-1 ring-forest/10 md:p-9">
+<form
+  id="inquiry-form"
+  class="surface mx-auto max-w-3xl rounded-2xl bg-paper p-6 shadow-sm ring-1 ring-forest/10 md:p-9"
+>
   <div class="grid gap-5 md:grid-cols-2">
-    <label class="font-semibold">Full name<input required name="name" autocomplete="name" class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3" placeholder="Your name" /></label>
-    <label class="font-semibold">Email address<input required type="email" name="email" autocomplete="email" class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3" placeholder="you@example.com" /></label>
+    <label class="font-semibold">
+      Full name
+      <input
+        required
+        name="name"
+        maxlength="80"
+        autocomplete="name"
+        class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3"
+        placeholder="Your name"
+      />
+    </label>
+
+    <label class="font-semibold">
+      Email address
+      <input
+        required
+        type="email"
+        name="email"
+        maxlength="254"
+        autocomplete="email"
+        class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3"
+        placeholder="you@example.com"
+      />
+    </label>
   </div>
-  <label class="mt-5 block font-semibold">Inquiry topic
-    <select name="topic" class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3"><option>Landmark visit</option><option>Sinulog Festival</option><option>Gabii sa Kabilin</option><option>Travel directions</option><option>Visitor feedback</option></select>
+
+  <label class="mt-5 block font-semibold">
+    Inquiry topic
+    <select
+      required
+      name="topic"
+      class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3"
+    >
+      <option value="">Select a topic</option>
+      <option value="Landmark visit">Landmark visit</option>
+      <option value="Sinulog Festival">Sinulog Festival</option>
+      <option value="Gabii sa Kabilin">Gabii sa Kabilin</option>
+      <option value="Travel directions">Travel directions</option>
+      <option value="Visitor feedback">Visitor feedback</option>
+    </select>
   </label>
-  <label class="mt-5 block font-semibold">Message<textarea required name="message" rows="5" class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3" placeholder="Write your question or feedback..."></textarea></label>
-  <button class="mt-6 rounded-full bg-forest px-7 py-3 font-bold text-white hover:bg-teal" type="submit">Send inquiry</button>
+
+  <label class="mt-5 block font-semibold">
+    Message
+    <textarea
+      required
+      name="message"
+      minlength="10"
+      maxlength="3000"
+      rows="5"
+      class="mt-2 w-full rounded-lg border border-forest/20 bg-transparent px-4 py-3"
+      placeholder="Write your question or feedback..."
+    ></textarea>
+  </label>
+
+  <!-- Hidden anti-spam honeypot -->
+  <div aria-hidden="true" class="absolute -left-[9999px]">
+    <label>
+      Leave this field empty
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <button
+    id="submit-button"
+    class="mt-6 rounded-full bg-gold px-7 py-3 font-bold text-forest hover:bg-white disabled:opacity-50"
+    type="submit"
+  >
+    Send inquiry
+  </button>
+
   <p id="form-message" class="mt-4 text-sm text-teal" aria-live="polite"></p>
 </form>
+
 <script>
-  const form = document.querySelector('#inquiry-form');
-  form?.addEventListener('submit', (event) => {
+  const form = document.querySelector("#inquiry-form");
+
+  form?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const message = document.querySelector('#form-message');
-    if (message) message.textContent = 'Thank you! This demo form works locally but is not connected to email or a database.';
-    form.reset();
+
+    const button = document.querySelector("#submit-button");
+    const message = document.querySelector("#form-message");
+
+    if (!button || !message) return;
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+    message.textContent = "";
+
+    try {
+      const formData = new FormData(form);
+
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(Object.fromEntries(formData.entries())),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.ok) {
+        message.textContent =
+          result.error || "We couldn't send your inquiry. Please try again.";
+        return;
+      }
+
+      window.location.href = "/thanks";
+    } catch (error) {
+      console.error("Contact form submission failed.", error);
+      message.textContent =
+        "We couldn't send your inquiry. Check your connection and try again.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Send inquiry";
+    }
   });
 </script>
